@@ -1,0 +1,96 @@
+const input = require('prompt-sync')();
+const biblioteca = require('./biblioteca.js');
+
+console.log('Bem-vindo ao sistema de biblioteca');
+
+while (true) {
+    console.log(`
+1 - Adicionar livro
+2 - Listar livros
+3 - Buscar livro por título
+4 - Editar livro
+5 - Alterar disponibilidade
+6 - Remover livro
+0 - Sair
+`);
+
+    const opcaoMenu = parseInt(input('Escolha uma opção: '));
+
+    switch (opcaoMenu) {
+        case 1: {
+            const id = parseInt(input('Digite o ID do livro: '));
+            const titulo = input('Digite o título do livro: ');
+            const autor = input('Digite o autor: ');
+            const ano = input('Digite o ano de publicação: ');
+            const genero = input('Digite o gênero: ');
+            biblioteca.adicionarLivro(id, titulo, autor, ano, genero);
+            console.log('Livro adicionado com sucesso!\n');
+            break;
+        }
+
+        case 2: {
+            const lista = biblioteca.listarLivros();
+            if (lista.length === 0) console.log("Não há livros cadastrados.\n");
+            else {
+                lista.forEach(l => console.log(
+                    `ID: ${l.id} | Título: ${l.titulo} - Autor: ${l.autor} - Ano: ${l.anoPublicacao} - Gênero: ${l.genero} - Disponível: ${l.disponibilidade ? 'Sim' : 'Não'}`
+                ));
+            }
+            break;
+        }
+
+        case 3: {
+            const termo = input('Digite o título do livro para buscar: ');
+            const encontrados = biblioteca.buscarLivro(termo);
+            if (encontrados.length === 0) console.log("Livro não encontrado.\n");
+            else {
+                console.log("Livro(s) encontrado(s):");
+                encontrados.forEach(l => console.log(
+                    `ID: ${l.id} | Título: ${l.titulo} - Autor: ${l.autor} - Ano: ${l.anoPublicacao} - Gênero: ${l.genero} - Disponível: ${l.disponibilidade ? 'Sim' : 'Não'}`
+                ));
+            }
+            break;
+        }
+
+        case 4: {
+            const id = parseInt(input('Digite o ID do livro que deseja editar: '));
+            const novoTitulo = input('Novo título (Enter para manter): ');
+            const novoAutor = input('Novo autor (Enter para manter): ');
+            const novoAno = input('Novo ano (Enter para manter): ');
+            const novoGenero = input('Novo gênero (Enter para manter): ');
+
+            const sucesso = biblioteca.editarLivro(id, {
+                titulo: novoTitulo || undefined,
+                autor: novoAutor || undefined,
+                anoPublicacao: novoAno || undefined,
+                genero: novoGenero || undefined
+            });
+
+            console.log(sucesso ? "Livro atualizado!\n" : "Livro não encontrado.\n");
+            break;
+        }
+
+        case 5: {
+            const id = parseInt(input('Digite o ID do livro para alterar disponibilidade: '));
+            const resp = input('Disponível? (s/n): ').toLowerCase();
+            const sucesso = biblioteca.alterarDisponibilidade(id, resp === 's');
+            console.log(sucesso ? "Disponibilidade alterada!\n" : "Livro não encontrado.\n");
+            break;
+        }
+
+        case 6: {
+            const id = parseInt(input('Digite o ID do livro que deseja remover: '));
+            const sucesso = biblioteca.removerLivro(id);
+            console.log(sucesso ? "Livro removido com sucesso!\n" : "Livro não encontrado.\n");
+            break;
+        }
+
+        case 0:
+            console.log("Saindo do sistema...");
+            process.exit(0);
+
+        default:
+            console.log("Opção inválida. Tente novamente.\n");
+    }
+}
+s
