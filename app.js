@@ -84,6 +84,18 @@ while (true) {
             console.log(sucesso ? "Livro removido com sucesso!\n" : "Livro não encontrado.\n");
             break;
         }
+        case 7:{
+            const genero = input('Digite o nome do genero que deseja que liste os livros');
+            const encontrado = biblioteca.PesquisarPorGenero(genero);
+            if(encontrado.length===0)console.log('Nao possui nenhum livro com esse genero');
+        else{
+             console.log("Livro(s) encontrado(s):");
+                encontrado.forEach(l => console.log(
+                    `ID: ${l.id} | Título: ${l.titulo} - Autor: ${l.autor} - Ano: ${l.anoPublicacao} - Gênero: ${l.genero} - Disponível: ${l.disponibilidade ? 'Sim' : 'Não'}`
+                )); 
+        }
+        break;
+        }
 
         case 0:
             console.log("Saindo do sistema...");
@@ -93,4 +105,3 @@ while (true) {
             console.log("Opção inválida. Tente novamente.\n");
     }
 }
-s

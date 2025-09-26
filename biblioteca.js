@@ -14,18 +14,17 @@ function adicionarLivro(id, titulo, autor, anoPublicacao, genero, disponivel = t
     return livro;
 }
 
-// Listar livros
+
 function listarLivros() {
     return estoque;
 }
 
-// Buscar livro por título
 function buscarLivro(titulo) {
-    const termo = titulo.toLowerCase(); // corrigido toLowerCase()
+    const termo = titulo.toLowerCase(); 
     return estoque.filter(l => l.titulo.toLowerCase().includes(termo));
 }
 
-// Editar livro
+
 function editarLivro(id, novosDados) {
     const livro = estoque.find(l => l.id === id);
     if (!livro) return false;
@@ -36,7 +35,7 @@ function editarLivro(id, novosDados) {
     return true;
 }
 
-// Alterar disponibilidade
+
 function alterarDisponibilidade(id, disponivel) {
     const livro = estoque.find(l => l.id === id);
     if (!livro) return false;
@@ -44,7 +43,6 @@ function alterarDisponibilidade(id, disponivel) {
     return true;
 }
 
-// Remover livro
 function removerLivro(id) {
     const indice = estoque.findIndex(l => l.id === id);
     if (indice === -1) return false;
@@ -52,12 +50,23 @@ function removerLivro(id) {
     return true;
 }
 
-// Exportar funções
+function PesquisarPorGenero(genero){
+const termo = genero.toLowerCase();
+return estoque.filter(l => l.genero.toLowerCase().includes(genero))
+
+ 
+
+    
+}
+
+
+
 module.exports = {
     adicionarLivro,
     listarLivros,
     buscarLivro,
     editarLivro,
     alterarDisponibilidade,
-    removerLivro
+    removerLivro,
+    PesquisarPorGenero
 };
