@@ -11,6 +11,8 @@ while (true) {
 4 - Editar livro
 5 - Alterar disponibilidade
 6 - Remover livro
+7 - Busca por Genero
+8 - ordenar por decresente ou crescente
 0 - Sair
 `);
 
@@ -85,7 +87,7 @@ while (true) {
             break;
         }
         case 7:{
-            const genero = input('Digite o nome do genero que deseja que liste os livros');
+            const genero = input('Digite o nome do genero que deseja que liste os livros: ');
             const encontrado = biblioteca.PesquisarPorGenero(genero);
             if(encontrado.length===0)console.log('Nao possui nenhum livro com esse genero');
         else{
@@ -96,6 +98,21 @@ while (true) {
         }
         break;
         }
+
+        case 8:{
+            const tipo = input('Digite o se deseja ver como crescente digite "crescente" caso queira ver em ordem decrescente digite "decrescente" ').toLowerCase();
+            const ordenado = biblioteca.ordenarLivrosPorAno(tipo);
+            if(ordenado.length===0)console.log('Não há livros para listar')
+                else{
+                    console.log("Livros listados em ordem");
+                    ordenado.forEach(l => console.log(
+                            `ID: ${l.id} | Título: ${l.titulo} - Autor: ${l.autor} - Ano: ${l.anoPublicacao} - Gênero: ${l.genero} - Disponível: ${l.disponibilidade ? 'Sim' : 'Não'}`
+                
+                    ));
+                    
+                }
+        }
+
 
         case 0:
             console.log("Saindo do sistema...");

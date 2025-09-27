@@ -61,6 +61,25 @@ return estoque.filter(l => l.genero.toLowerCase().includes(genero))
 
 
 
+function ordenarLivrosPorAno(ordem = 'crescente'){
+
+    const copia = [...estoque];
+    return copia.sort((a,b) => {
+        
+    
+        const ano1 = a.anoPublicacao;
+        const ano2 = b.anoPublicacao;
+
+        if(ordem.toLowerCase === a)
+            return ano1 - ano2;
+
+
+    });
+
+
+}
+
+
 module.exports = {
     adicionarLivro,
     listarLivros,
