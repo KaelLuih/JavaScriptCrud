@@ -12,7 +12,10 @@ while (true) {
 5 - Alterar disponibilidade
 6 - Remover livro
 7 - Busca por Genero
-8 - ordenar por decresente ou crescente
+8 - ordenar por Ano (decresente ou crescente)
+9 - Listar apenas disponiveis 
+10 - Registrar emprestimos de livros
+11 - Gerar Relatorio de Emprestimos   
 0 - Sair
 `);
 
@@ -112,6 +115,50 @@ while (true) {
                     
                 }
         }
+        case 9:{
+         const disponiveis = biblioteca.listarLivrosDisponiveis(); // agora vai retornar array
+    if (disponiveis.length === 0) {
+        console.log('Não há livros disponíveis no momento.\n');
+    } else {
+        console.log("Livros disponíveis:");
+        disponiveis.forEach(l => console.log(
+            `ID: ${l.id} | Título: ${l.titulo} - Autor: ${l.autor} - Ano: ${l.anoPublicacao} - Gênero: ${l.genero}`
+        ));
+    }
+    break;
+        }
+
+
+    case 10: {
+    const id = parseInt(input('Digite o ID do livro que deseja fazer emprestimo: '));
+    const nome = input('Digite seu nome: ');
+    const dataDevolucao = input('Digite a data de entrega: ');
+
+    const resultado = biblioteca.emprestarLivro(id, nome, dataDevolucao);
+
+    console.log(resultado.sucesso ? `Livro emprestado para ${nome} até ${dataDevolucao}` : resultado.msg);
+}
+break;
+
+case 11: {
+    const emprestimos = biblioteca.gerarRelatorios();
+
+    if (!emprestimos || emprestimos.length === 0) {
+        console.log('Nenhum empréstimo registrado.');
+        break;
+    }
+
+    console.log("---- Relatório de Empréstimos ----");
+    emprestimos.forEach(l => {
+        console.log(`Título: ${l.titulo}`);
+        console.log(`Emprestado para: ${l.emprestadoPara}`);
+        console.log(`Data do empréstimo: ${l.dataEmprestimo}`);
+        console.log(`Data de devolução: ${l.dataDevolucao}`);
+        console.log(`Disponível: ${l.disponibilidade ? 'Sim' : 'Não'}`);
+        console.log('---------------------------');
+    });
+}
+break;
 
 
         case 0:

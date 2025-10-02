@@ -80,6 +80,23 @@ function ordenarLivrosPorAno(ordem = 'crescente'){
 }
 
 
+function listarLivrosDisponiveis() {
+    return estoque.filter(livro => livro.disponibilidade);
+}
+function emprestarLivro(id,nomePessoa,dataDevolucao){
+    const livro = estoque.find(l=> l.id=== id);
+    if (!livro) return { sucesso: false,msg:'Livro nao foi encontrado'};
+    if(!livro.disponibilidade) return{sucesso: false,msg:'Sucesso livro encontrado'}
+    livro.disponibilidade = false;
+    livro.emprestadoPara = nomePessoa;
+    livro.dataEmprestimo = new Date().toLocaleDateString();
+    livro.dataDevolucao= dataDevolucao;
+    return{sucesso: true, livro}
+}
+
+function gerarRelatorios(){
+return estoque.filter(l =>l.emprestadoPara);
+}
 module.exports = {
     adicionarLivro,
     listarLivros,
@@ -87,5 +104,8 @@ module.exports = {
     editarLivro,
     alterarDisponibilidade,
     removerLivro,
-    PesquisarPorGenero
+    PesquisarPorGenero,
+    listarLivrosDisponiveis,
+    emprestarLivro,
+    gerarRelatorios
 };
